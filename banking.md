@@ -38,16 +38,12 @@ def activate_basic_rules():
 ## Sample Transactions
 
 
-#### Deposit To Checking
+#### Deposit To Checking - inserts a `CHECKINGTRANS`
 
-This test inserts a `CHECKINGTRANS`:
 ```python
-trans_date = datetime.datetime(2020, 10, 1)
 deposit = models.CHECKINGTRANS(TransId=100, CustNum=2, AcctNum=2, DepositAmt=1000, WithdrawlAmt=0, TransDate=trans_date)
-print("\n\n - deposit checking trans: " + str(deposit))
-session.add(deposit)
-session.commit()
 ```
+
 Which:
 1. Adjusts `derive=CHECKING.Deposits, as_sum_of=CHECKINGTRANS.DepositAmt`
 2. Which recomputes `derive=CHECKING.AvailableBalance, as_expression=lambda  row: row.Deposits - row.Withdrawls`
