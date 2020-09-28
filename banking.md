@@ -46,6 +46,13 @@ deposit = models.CHECKINGTRANS(TransId=100, CustNum=2, AcctNum=2, DepositAmt=100
 
 Which:
 1. Adjusts `derive=CHECKING.Deposits, as_sum_of=CHECKINGTRANS.DepositAmt`
-2. Which recomputes `derive=CHECKING.AvailableBalance, as_expression=lambda  row: row.Deposits - row.Withdrawls`
-3. Which adjusts `derive=CUSTOMER.CheckingAcctBal, as_sum_of=CHECKING.AvailableBalance`
+2. Adjusts `derive=CHECKING.ItemCount, as_count_of=CHECKINGTRANS`
+3. Which recomputes `derive=CHECKING.AvailableBalance, as_expression=lambda  row: row.Deposits - row.Withdrawls`
+4. Which adjusts `derive=CUSTOMER.CheckingAcctBal, as_sum_of=CHECKING.AvailableBalance`
 
+Visible in the log:
+```
+..CHECKINGTRANS[100] {Formula Total} AcctNum: 2, ChkNo: None, CustNum: 2, DepositAmt: 1000, ImageURL: None, Total: 1000, TransDate: 2020-10-01 00:00:00, TransId: 100, WithdrawlAmt: 0  row@: 0x10dbd2880 - 2020-09-28 11:07:33,216 - logic_logger - DEBUG
+....CHECKING[2 | 2] {Update - Adjusting CHECKING} AcctNum: 2, AcctType: C, AvailableBalance: 0.00, CreditCode: 1, CreditLimit: 0.00, CurrentBalance: 0.00, CustNum: 2, Deposits: 1000.00, ItemCount:  [0-->] 1, Withdrawls: 0.00  row@: 0x10de4ba00 - 2020-09-28 11:13:32,938 - logic_logger - DEBUG
+....CHECKING[2 | 2] {Prune Formula: AvailableBalance [['Deposits', 'Withdrawls']]} AcctNum: 2, AcctType: C, AvailableBalance: 0.00, CreditCode: 1, CreditLimit: 0.00, CurrentBalance: 0.00, CustNum: 2, Deposits: 1000.00, ItemCount:  [0-->] 1, Withdrawls: 0.00  row@: 0x10de4ba00 - 2020-09-28 11:13:32,942 - logic_logger - DEBUG
+```
