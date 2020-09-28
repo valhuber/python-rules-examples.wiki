@@ -4,6 +4,7 @@ integrated with Python event.
 
 ## Data Model
 <figure><img src="../raw/master/images/banking/BankingDemoSchema.PNG" width="500"><figcaption>Banking Demo Schema</figcaption></figure>
+
 ## Sample Transactions
 
 #### Deposit To Checking
